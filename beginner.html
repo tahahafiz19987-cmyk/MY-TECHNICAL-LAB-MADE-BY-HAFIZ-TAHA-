@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Lab - Beginner Section</title>
+    <style>
+        :root { --bg-color: #060b16; --card-bg: #111a2e; --neon-cyan: #00f2fe; --neon-purple: #9b51e0; --text-color: #e2e8f0; --neon-green: #39ff14; }
+        body { margin: 0; padding: 0; background-color: var(--bg-color); color: var(--text-color); font-family: 'Segoe UI', Arial, sans-serif; }
+        header { text-align: center; padding: 40px 20px; background: #111a2e; border-bottom: 3px solid #39ff14; box-shadow: 0 0 20px rgba(57, 255, 20, 0.2); }
+        h1 { font-size: 2.5rem; margin: 0; color: #39ff14; }
+        .dev-tag { color: #a0aec0; font-size: 1.1rem; margin-top: 8px; font-weight: bold; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .back-home { display: inline-block; background: #2d3748; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-bottom: 30px; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .card { background-color: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 25px; text-align: center; cursor: pointer; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: #39ff14; box-shadow: 0 0 15px rgba(57, 255, 20, 0.3); }
+        .view-section { display: none; background-color: var(--card-bg); border-radius: 20px; padding: 40px; border: 1px solid #39ff14; }
+        .day-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 20px; margin-bottom: 15px; border-left: 5px solid #39ff14; }
+        .study-material { background: #09101e; padding: 15px; border-radius: 8px; margin-top: 10px; border: 1px dashed var(--neon-purple); display: none; direction: rtl; text-align: right; }
+        .toggle-content-btn { background: transparent; border: 1px solid var(--neon-purple); color: var(--neon-purple); padding: 5px 12px; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        .action-zone { display: flex; gap: 20px; margin-top: 30px; flex-wrap: wrap; }
+        .action-btn { flex: 1; min-width: 200px; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-exam { background: #39ff14; color: black; }
+        .btn-notes { background: #4299e1; color: white; }
+        .ai-widget { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple)); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 20px var(--neon-cyan); font-size: 1.5rem; z-index: 1000; }
+        .ai-chat-box { position: fixed; bottom: 100px; right: 30px; width: 320px; background: var(--card-bg); border: 2px solid var(--neon-purple); border-radius: 15px; padding: 20px; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .modal { position: fixed; top: 0; left:0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 2000; }
+        .cert-box { background: white; color: black; padding: 40px; border-radius: 15px; text-align: center; max-width: 600px; border: 10px double gold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>BEGINNER LEVEL (Day 1 - 15)</h1>
+        <div class="dev-tag">Double Upward by Hafiz Muhammad Taha</div>
+    </header>
+    <div class="container">
+        <a href="index.html" class="back-home">← Back to Level Selection</a>
+        <div id="fields-grid" class="grid"></div>
+        <div id="detail-view" class="view-section">
+            <button class="back-home" onclick="showGrid()" style="margin-bottom:20px;">← Back to Fields</button>
+            <h2 id="view-title" style="color: #39ff14;"></h2>
+            <p id="view-desc" style="color: #a0aec0;"></p>
+            <div id="roadmap-list"></div>
+            <div class="action-zone">
+                <button class="action-btn btn-exam" onclick="startExam()">Take Beginner Exam</button>
+                <button class="action-btn btn-notes" onclick="downloadNotes()">Download Notes</button>
+            </div>
+        </div>
+    </div>
+    <div class="ai-widget" onclick="toggleAIChat()">🤖</div>
+    <div class="ai-chat-box" id="aiBox">
+        <h3 style="margin-top:0; color: var(--neon-cyan);">Lab AI</h3>
+        <button onclick="startVoiceRecognition()" style="width:100%; padding:10px; background:var(--neon-purple); border:none; color:white; border-radius:5px; font-weight:bold;">🎤 Speak Now</button>
+        <p id="aiResponse" style="margin-top:15px; font-size: 0.9rem;"></p>
+    </div>
+    <div class="modal" id="certModal">
+        <div class="cert-box">
+            <h2>📜 CERTIFICATE OF COMPETENCY</h2>
+            <p>This is to certify that</p>
+            <h1 id="studentNameDisplay" style="color: #1a202c;">[Student Name]</h1>
+            <p>has completed the Beginner course for</p>
+            <h3 id="certSubject" style="color: #2b6cb0;"></h3>
+            <p style="margin-top:20px; font-weight:bold;">Double Upward by Hafiz Muhammad Taha</p>
+            <button onclick="closeModal()" style="padding:10px 20px; cursor:pointer;">Close</button>
+        </div>
+    </div>
+    <script>
+        const fields = ["Artificial Intelligence", "Machine Learning", "Cyber Security", "Data Science", "Software Engineering", "Cloud Computing", "Full Stack Development", "Mobile App Development", "DevOps Engineering", "Blockchain Technology", "Graphic Designing", "Ethical Hacking", "Video Editing"];
+        const bignnerData = {
+            "Artificial Intelligence": {
+                desc: "آرٹیفیشل انٹیلیجنس (AI) کا بنیادی تعارف۔",
+                roadmap: [
+                    { day: 1, title: "What is AI?", content: "آرٹیفیشل انٹیلیجنس کیا ہے؟ مشینیں انسانوں کی طرح کیسے سوچتی ہیں؟ ٹاسک: روزمرہ زندگی سے 5 AI ٹولز تلاش کریں۔" },
+                    { day: 5, title: "Python Basics", content: "AI کے لیے پائتھن زبان سیکھیں۔ ویری ایبلز اور اف-ایلس (if-else) کنڈیشنز کی سمجھ۔" },
+                    { day: 15, title: "First Chatbot", content: "پائتھن کنڈیشنز کی مدد سے اپنا پہلا ٹیکسٹ چیٹ بوٹ بنائیں۔" }
+                ]
+            },
+            "Machine Learning": {
+                desc: "مشین لرننگ (ML) کی بنیادی شروعات۔",
+                roadmap: [
+                    { day: 1, title: "Supervised Learning", content: "مشین لرننگ کی اقسام۔ جب ڈیٹا پر لیبل لگا ہو (Supervised Learning) تو ماڈل کیسے سیکھتا ہے۔" },
+                    { day: 15, title: "Linear Regression", content: "ڈیٹا کی مدد سے مستقبل کی قیمتوں کا اندازہ لگانے کا بنیادی میتھمیٹیکل ماڈل۔" }
+                ]
+            },
+            "Cyber Security": {
+                desc: "سائبر سیکیورٹی اور نیٹ ورکنگ کے بنیادی اصول۔",
+                roadmap: [
+                    { day: 1, title: "CIA Triad", content: "سیکیورٹی کی بنیاد: Confidentiality, Integrity, اور Availability کا تفصیلی مطالعہ۔" },
+                    { day: 15, title: "Nmap Scanner", content: "Nmap ٹول کا استعمال کرتے ہوئے نیٹ ورک کے اوپن پورٹس اسکین کرنا سیکھیں۔" }
+                ]
+            }
+        };
+        let selectedField = "";
+        function renderFields() {
+            const grid = document.getElementById('fields-grid');
+            grid.innerHTML = '';
+            fields.forEach(f => {
+                grid.innerHTML += `<div class="card" onclick="openField('${f}')"><h3>${f}</h3><p style="color:#718096; font-size:0.85rem;">Click to Start Day 1-15</p></div>`;
+            });
+        }
+        function openField(f) {
+            selectedField = f;
+            document.getElementById('fields-grid').style.display = 'none';
+            document.getElementById('detail-view').style.display = 'block';
+            document.getElementById('view-title').innerText = f;
+            const list = document.getElementById('roadmap-list');
+            list.innerHTML = '';
+            if(bignnerData[f]) {
+                document.getElementById('view-desc').innerText = bignnerData[f].desc;
+                bignnerData[f].roadmap.forEach((r, i) => {
+                    list.innerHTML += `<div class="day-card"><div style="display:flex; justify-content:space-between;"><strong>Day ${r.day}: ${r.title}</strong><button class="toggle-content-btn" onclick="toggleMat(${i})">مواد کھولیں ↓</button></div><div id="mat-${i}" class="study-material">${r.content}</div></div>`;
+                });
+            } else {
+                document.getElementById('view-desc').innerText = "اس فیلڈ کا مواد حافظ محمد طٰہٰ بھائی اگلی فائل میں جوڑیں گے۔";
+            }
+        }
+        function toggleMat(i) { const m = document.getElementById(`mat-${i}`); m.style.display = m.style.display === 'block' ? 'none' : 'block'; }
+        function showGrid() { document.getElementById('fields-grid').style.display = 'grid'; document.getElementById('detail-view').style.display = 'none'; }
+        function startExam() {
+            let name = prompt("Enter Name:");
+            if(name) {
+                document.getElementById('studentNameDisplay').innerText = name;
+                document.getElementById('certSubject').innerText = selectedField + " (Beginner)";
+                document.getElementById('certModal').style.display = 'flex';
+            }
+        }
+        function downloadNotes() { alert("Downloading Beginner Notes for " + selectedField); }
+        function closeModal() { document.getElementById('certModal').style.display = 'none'; }
+        function toggleAIChat() { const b = document.getElementById('aiBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
+        function startVoiceRecognition() {
+            const rec = new (window.SpeechSynthesisUtterance || window.webkitSpeechRecognition)();
+            rec.lang = 'en-US'; document.getElementById('aiResponse').innerText = "Listening...";
+            rec.onresult = function(e) {
+                let t = e.results[0][0].transcript;
+                document.getElementById('aiResponse').innerText = "AI Response: Welcome to Technical Lab by Hafiz Muhammad Taha.";
+            }
+        }
+        renderFields();
+    </script>
+</body>
+</html>

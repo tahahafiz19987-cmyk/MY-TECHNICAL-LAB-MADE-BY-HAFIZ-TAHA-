@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Lab - Gateway Portal</title>
+    <style>
+        :root {
+            --bg-color: #050a14;
+            --card-bg: #0f172a;
+            --neon-cyan: #00f2fe;
+            --neon-purple: #9b51e0;
+            --text-color: #e2e8f0;
+        }
+        body {
+            margin: 0; padding: 0; box-sizing: border-box;
+            background-color: var(--bg-color); color: var(--text-color);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+        header {
+            text-align: center; padding: 60px 20px;
+            background: linear-gradient(135deg, #0f172a, #050a14);
+            border-bottom: 3px solid var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+        h1 {
+            font-size: 4rem; margin: 0; font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+        }
+        .dev-tag { color: #a0aec0; font-size: 1.4rem; margin-top: 15px; font-weight: bold; }
+        .main-container { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 20px; }
+        .welcome-text { font-size: 1.5rem; text-align: center; max-width: 700px; margin-bottom: 50px; color: #cbd5e0; line-height: 1.8; }
+        .portal-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; width: 100%; max-width: 1100px; }
+        .portal-card {
+            background: var(--card-bg); border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px; padding: 40px 30px; width: 280px; text-align: center;
+            cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none; color: inherit;
+        }
+        .card-beginner:hover { border-color: #39ff14; box-shadow: 0 0 30px rgba(57, 255, 20, 0.4); transform: translateY(-10px); }
+        .card-advanced:hover { border-color: var(--neon-cyan); box-shadow: 0 0 30px rgba(0, 242, 254, 0.4); transform: translateY(-10px); }
+        .card-pro:hover { border-color: var(--neon-purple); box-shadow: 0 0 30px rgba(155, 81, 224, 0.4); transform: translateY(-10px); }
+        .portal-card h2 { font-size: 2rem; margin-top: 0; margin-bottom: 15px; }
+        .card-beginner h2 { color: #39ff14; }
+        .card-advanced h2 { color: var(--neon-cyan); }
+        .card-pro h2 { color: var(--neon-purple); }
+        .portal-card p { color: #a0aec0; font-size: 1rem; }
+        footer { text-align: center; padding: 20px; background: #02050a; font-size: 0.9rem; color: #4a5568; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>TECHNICAL LAB</h1>
+        <div class="dev-tag">Double Upward by Hafiz Muhammad Taha</div>
+    </header>
+    <div class="main-container">
+        <div class="welcome-text">کمپیوٹر ورلڈ کی ٹاپ 13 فیلڈز کو سیکھنے کے لیے نیچے دیے گئے لیولز میں سے کسی ایک کا انتخاب کریں۔ ہر لیول 15 دن کے روڈ میپ اور مواد پر مشتمل ہے۔</div>
+        <div class="portal-grid">
+            <a href="beginner.html" class="portal-card card-beginner">
+                <h2>Beginner</h2>
+                <p>Day 1 to Day 15</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">بنیادی تصورات اور ٹولز سیٹ اپ۔</p>
+            </a>
+            <a href="advanced.html" class="portal-card card-advanced">
+                <h2>Advanced</h2>
+                <p>Day 16 to Day 30</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">انٹرمیڈیٹ پروجیکٹس اور لائیو کوڈنگ۔</p>
+            </a>
+            <a href="pro.html" class="portal-card card-pro">
+                <h2>Pro</h2>
+                <p>Day 31 to Day 45</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">انڈسٹری گریڈ ڈپلائیمنٹ اور چیلنجز۔</p>
+            </a>
+        </div>
+    </div>
+    <footer>&copy; 2026 Technical Lab Portal | All Rights Reserved.</footer>
+</body>
+</html>
